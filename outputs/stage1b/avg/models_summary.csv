@@ -1,0 +1,4 @@
+model,variables,train_n,train_r2,train_adj_r2,test_n,test_start,test_end,test_oos_r2
+Model 0 (pre-registered),Real yield,120,0.324,0.318,82,2020-01,2026-10,0.073
+Model A (search),"Real yield, Dollar (broad), S&P 500, Japan 10y",120,0.426,0.406,82,2020-01,2026-10,0.118
+Model B (A + circular),"Real yield, Dollar (broad), S&P 500, Japan 10y, ETF flows West (t), ETF flows Asia (t), CFTC positioning change",120,0.698,0.679,82,2020-01,2026-10,0.475

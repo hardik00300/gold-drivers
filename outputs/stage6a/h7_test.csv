@@ -1,0 +1,3 @@
+horizon_m,test_months,base_rate_train,up_rate_test,BSS,ci90_low,ci90_high,AUC,hit_rate_when_p>0.5,months_p>0.5,hit_rate_when_p<0.5 (gold fell),months_p<0.5,BSS_2022_26,BSS_nonoverlap,oos_R2_expected_move,avg_actual_minus_expected_pct
+1,82,0.496,0.537,0.302,0.186,0.44,0.799,0.829,41,0.756,41,0.236,0.302,0.088,1.27
+3,82,0.53,0.659,0.111,-0.139,0.323,0.788,0.897,39,0.558,43,-0.041,-0.08,-0.044,4.44

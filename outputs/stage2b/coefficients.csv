@@ -1,0 +1,25 @@
+sample,variable,unit,coef,hac_p
+Full 2011-26,Constant (% per quarter),,2.03,0.0
+Full 2011-26,Real yield,% per 1 bp,-0.026,0.099
+Full 2011-26,Dollar,% per 1%,-1.072,0.0
+Full 2011-26,Western ETFs,% per 100 t extra,1.727,0.0
+Full 2011-26,Asian ETFs,% per 100 t extra,15.071,0.0
+Full 2011-26,Bar & coin,% per 100 t extra,2.62,0.0148
+Full 2011-26,Central banks,% per 100 t extra,-0.426,0.5093
+Full 2011-26,Jewellery,% per 100 t extra,-1.946,0.011
+Regime 1: 2011-21,Constant (% per quarter),,1.111,0.0055
+Regime 1: 2011-21,Real yield,% per 1 bp,-0.074,0.0
+Regime 1: 2011-21,Dollar,% per 1%,-1.104,0.0
+Regime 1: 2011-21,Western ETFs,% per 100 t extra,2.038,0.0
+Regime 1: 2011-21,Asian ETFs,% per 100 t extra,9.792,0.0105
+Regime 1: 2011-21,Bar & coin,% per 100 t extra,1.741,0.1055
+Regime 1: 2011-21,Central banks,% per 100 t extra,-0.317,0.7281
+Regime 1: 2011-21,Jewellery,% per 100 t extra,-0.562,0.1223
+Regime 2: 2022-26,Constant (% per quarter),,4.295,0.0
+Regime 2: 2022-26,Real yield,% per 1 bp,-0.028,0.1693
+Regime 2: 2022-26,Dollar,% per 1%,-0.445,0.3233
+Regime 2: 2022-26,Western ETFs,% per 100 t extra,0.74,0.0783
+Regime 2: 2022-26,Asian ETFs,% per 100 t extra,10.278,0.0006
+Regime 2: 2022-26,Bar & coin,% per 100 t extra,4.914,0.0003
+Regime 2: 2022-26,Central banks,% per 100 t extra,-1.82,0.0091
+Regime 2: 2022-26,Jewellery,% per 100 t extra,-1.294,0.3829

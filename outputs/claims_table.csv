@@ -1,0 +1,14 @@
+claim,number,source,strength
+"Gold rose when real yield and dollar both fell, 2010-2019",81% of 36 months (any month: 50%),gold_monthly.csv,solid
+"Gold rose when real yield and dollar both fell, 2022-2026",94% of 17 months (any month: 59%),gold_monthly.csv,solid
+Break date,"2021-11 to 2022-01, 4 of 4 models",stage2a,solid
+"Unexplained drift per month, before and after (month-end)",0.1% to 1.7%,stage2a,solid
+"Quarterly moves explained after 2022, without and with buyers","29% to 87% (adjusted 78%, left-out quarters 59%, 19 quarters)",stage13,"solid, not causal"
+"Central bank buying per quarter, before and after 2022",127 to 250 t,stage2_checks,solid
+Central bank extra buying per 5% fall,+13 to +106 t,stage2_checks,signs of
+"Gold on Fed and CPI days per +0.10 point real yield, before and after 2022",-1.15% and -0.97%,stage8,solid
+"Direction right given yield and dollar moves, 2020-26","up calls 83%, down calls 76% (82 months)",stage6a,solid
+India premium per 1 point of duty,0.96 points,stage11,solid
+"Rupee gold, 2009-12 to 2026-04","8.7x = world 4.2x, rupee 2.0x, duty 1.05x",stage11,solid
+Forecast range: share of months inside the 80% and 90% range,79% and 89%,stage12,solid
+"Crash score 2+ before big falls, and in other months","18 of 24, and 41%",stage7,signs of

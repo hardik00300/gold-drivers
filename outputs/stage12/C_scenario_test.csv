@@ -1,0 +1,4 @@
+rules,months,Brier_skill,ci90_low,ci90_high,right_direction,beats_average
+old,46,0.261,0.108,0.433,0.783,False
+new,46,0.329,0.185,0.441,0.783,False
+average,46,0.33,0.208,0.453,0.761,False

@@ -1,0 +1,6 @@
+model,variables,train_n,train_r2,test_n,test_oos_r2,exception_gap_sq,exception_months_used,unexplained_2022,unexplained_2023,unexplained_2024,unexplained_2025,exception_gap_closed_vs_A_pct
+Model 0 (real yield),Real yield,120,0.247,82,0.02,1674.3,25,34.0,12.8,29.7,44.0,1.1
+Model A (Amendment 1),"Real yield, Dollar (broad), VIX, Momentum (3m)",118,0.405,82,0.043,1692.4,25,32.0,14.2,43.5,46.2,0.0
+Model A2 (search incl. proxies),"Real yield, Dollar (broad), VIX, Momentum (3m)",118,0.405,82,0.043,1692.4,25,32.0,14.2,43.5,46.2,0.0
+Model T (theory: one proxy per cause),"Real yield, Dollar (broad), China premium, Geopolitical shock, Futures-over-spot premium, Term premium change, Central bank buying (reported)",119,0.358,78,-0.039,1491.3,24,33.1,12.0,23.0,30.7,11.9
+Model B2 (A2 + circular),"Real yield, Dollar (broad), VIX, Momentum (3m), ETF flows West (t), ETF flows Asia (t), CFTC positioning change",118,0.647,82,0.342,1033.8,25,22.9,25.6,44.9,35.0,38.9

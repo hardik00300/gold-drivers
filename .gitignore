@@ -1,0 +1,9 @@
+# Raw and derived data are not published: World Gold Council, LBMA, RBI and Yahoo data have their own terms
+data/raw/*
+!data/raw/manual_event_dates.csv
+!data/raw/manual_india_gold_duty.csv
+data/processed/
+gold_raw_data.zip
+*.xlsx
+__pycache__/
+outputs/stage12/_work/

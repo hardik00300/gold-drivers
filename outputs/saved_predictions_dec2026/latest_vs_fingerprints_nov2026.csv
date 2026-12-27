@@ -1,0 +1,14 @@
+,now (latest),as of,now percentile,crash fingerprint median,crash median percentile,rally fingerprint median,rally median percentile,crash zone,rally zone,now in crash zone,now in rally zone
+F1 real yield 3m change (bp),34.0,2026-11,85.0,8.5,72.0,-15.0,36.0,,,,
+F2 real yield level (%),2.78,2026-11,99.0,0.83,16.0,1.82,54.0,low,,False,
+F3 dollar 3m change (%),4.47,2026-11,92.0,1.11,70.0,-0.27,56.0,,,,
+F4 VIX,21.96,2026-11,71.0,18.46,54.0,22.94,66.0,,,,
+F5 gold stretch vs 12m avg (%),-16.34,2026-11,1.0,8.25,61.0,12.55,82.0,,high,,False
+F6 gold 3m return (%),-18.2,2026-11,1.0,-4.66,10.0,6.84,68.0,low,,True,
+F7 gold volatility 3m (%/month),7.29,2026-11,90.0,7.02,91.0,5.12,74.0,high,,True,
+F8 positioning pct of 3y,25.0,2026-11,29.0,38.89,32.0,44.44,38.0,,,,
+F9 Western ETF 3m flow (t),164.68,2026-10,87.0,105.29,80.0,107.96,79.0,high,,True,
+F10 central bank buying mode,1.0,2026-10,100.0,1.0,100.0,1.0,100.0,high,high,True,True
+F11 China premium vs 12m mean (pp),0.21,2026-11,71.0,0.02,50.0,-0.16,49.0,,,,
+F12 geopolitical risk shock,-14.93,2026-10,29.0,-5.1,57.0,-6.95,61.0,,,,
+F13 financial stress,-0.14,2026-11,58.0,-0.09,46.0,0.5,64.0,,,,

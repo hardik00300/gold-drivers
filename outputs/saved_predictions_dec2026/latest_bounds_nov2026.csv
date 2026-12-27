@@ -1,0 +1,9 @@
+,move_pct,vol_scaled_move_pct,price_level,vol_scaled_price
+1m record floor,-18.0,-16.9,3006.0,3045.0
+1m 1-in-20 low,-6.5,-9.3,3429.0,3325.0
+1m 1-in-20 high,9.0,13.6,3997.0,4165.0
+1m record ceiling,13.9,24.5,4174.0,4566.0
+12m record floor,-28.2,-57.0,2631.0,1577.0
+12m 1-in-20 low,-11.5,,3244.0,
+12m 1-in-20 high,43.9,,5277.0,
+12m record ceiling,84.2,143.3,6754.0,8917.0

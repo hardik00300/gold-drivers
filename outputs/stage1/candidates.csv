@@ -1,0 +1,13 @@
+variable,expected,coef_full,p_full,sign_matches,gts,lasso_1se_std_coef,lasso_min_std_coef,final,reason
+C1 Real yield,-,-0.1018,0.0,yes,kept,-0.3163,-1.3848,KEPT,selected by both methods
+C2 Breakeven,+,-0.0144,0.705,no,dropped,0.0,-0.0,dropped,dropped by G-to-S and LASSO
+C3 Dollar,-,-0.9185,0.0,yes,kept,0.0,-0.6585,dropped,dropped by LASSO only
+C4 Fed funds,-,-0.0068,0.729,yes,dropped,0.0,0.0,dropped,dropped by G-to-S and LASSO
+C5 2y yield,-,-0.0098,0.757,yes,dropped,-0.0,-0.0278,dropped,dropped by G-to-S and LASSO
+C6 CPI,+,1.9613,0.349,yes,dropped,0.0,0.0,dropped,dropped by G-to-S and LASSO
+C7 VIX,+,0.0264,0.29,yes,kept,0.0,0.3441,dropped,dropped by LASSO only
+C8 Global EPU,+,0.0114,0.225,yes,dropped,0.0,0.0012,dropped,dropped by G-to-S and LASSO
+C9 Geopolitical risk,+,0.0259,0.069,yes,dropped,0.0,0.1484,dropped,dropped by G-to-S and LASSO
+C10 S&P 500,- or 0,-0.0704,0.691,yes,dropped,0.0,-0.0,dropped,dropped by G-to-S and LASSO
+C11 Brent,+,-0.0131,0.784,no,dropped,0.0,0.0,dropped,dropped by G-to-S and LASSO
+C12 Trade policy unc.,+,0.0042,0.6,yes,dropped,0.0,0.0,dropped,dropped by G-to-S and LASSO

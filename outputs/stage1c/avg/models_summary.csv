@@ -1,0 +1,6 @@
+model,variables,train_n,train_r2,test_n,test_oos_r2,exception_gap_sq,exception_months_used,unexplained_2022,unexplained_2023,unexplained_2024,unexplained_2025,exception_gap_closed_vs_A_pct
+Model 0 (real yield),Real yield,120,0.324,82,0.073,1003.1,25,29.9,17.1,29.0,45.2,4.3
+Model A (Amendment 1),"Real yield, Dollar (broad), S&P 500, Japan 10y",120,0.426,82,0.118,1048.2,25,21.2,14.5,38.4,44.7,0.0
+Model A2 (search incl. proxies),"Real yield, Dollar (broad), S&P 500, China premium change",120,0.473,82,0.184,933.4,25,19.1,15.5,30.0,39.2,11.0
+Model T (theory: one proxy per cause),"Real yield, Dollar (broad), China premium, Geopolitical shock, Futures-over-spot premium, Term premium change, Central bank buying (reported)",119,0.4,78,0.049,974.0,24,24.8,24.0,31.2,36.8,7.1
+Model B2 (A2 + circular),"Real yield, Dollar (broad), S&P 500, China premium change, ETF flows West (t), ETF flows Asia (t), CFTC positioning change",120,0.702,82,0.48,522.3,25,15.9,16.1,24.7,23.3,50.2

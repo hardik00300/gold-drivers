@@ -1,0 +1,4 @@
+model,variables,train_n,train_r2,train_adj_r2,test_n,test_start,test_end,test_oos_r2
+Model 0 (pre-registered),Real yield,120,0.247,0.241,82,2020-01,2026-10,0.02
+Model A (search),"Real yield, Dollar (broad), VIX, Momentum (3m)",118,0.405,0.384,82,2020-01,2026-10,0.043
+Model B (A + circular),"Real yield, Dollar (broad), VIX, Momentum (3m), ETF flows West (t), ETF flows Asia (t), CFTC positioning change",118,0.647,0.625,82,2020-01,2026-10,0.342

@@ -1,0 +1,20 @@
+claim,original,harder_test,verdict
+Gold's rules changed in 2022 (monthly average),0.0,"wild 0.0033, simulated 0.0033",holds
+Gold's rules changed in 2022 (month-end),0.0,"wild 0.0027, simulated 0.0007",holds
+The 2022 rules broke down again in 2026,0.0,"wild 0.1809, simulated 0.0613; the same test 'finds' a break in 62% of random 10-month windows in 2022-25",not established
+Central banks: WGC total: reaction to a 5% fall changed in 2022 (+13 t to +105 t),0.0537,"size of the reaction: wild 0.0357, simulated 0.1719",suggestive
+Central banks: IMF reported: reaction to a 5% fall changed in 2022 (+13 t to +48 t),0.0327,"size of the reaction: wild 0.1436, simulated 0.1986",not established
+Central banks: Unreported (WGC minus IMF): reaction to a 5% fall changed in 2022 (-2 t to +117 t),0.0,"size of the reaction: wild 0.0323, simulated 0.033",holds
+Western ETFs: reaction to a 5% fall changed in 2022 (-88 t to -56 t),0.0105,"size of the reaction: wild 0.8331, simulated 0.6988",not established
+Asian ETFs: reaction to a 5% fall changed in 2022 (-3 t to -10 t),0.0238,"size of the reaction: wild 0.4848, simulated 0.3046",not established
+Bar & coin: reaction to a 5% fall changed in 2022 (+18 t to -20 t),0.0342,"size of the reaction: wild 0.6331, simulated 0.3702",not established
+Jewellery: reaction to a 5% fall changed in 2022 (+47 t to +13 t),0.0061,"size of the reaction: wild 0.4382, simulated 0.2852",not established
+"After 2022, buyers explain gold's quarterly moves (87% vs 29%)",R2 only,"shuffled buyers give 49% by luck, p = 0.0012; adjusted 78%; left-out quarters 59% vs 17%",holds (quote the lower figures too)
+Central banks roughly doubled their buying after 2022 (127 t to 250 t a quarter),averages,rank test p = 0.00001,holds
+Since 2022 a Fed-day yield shock fades within the month,never tested,20 days after: -2.48% before vs 0.54% after (p = 0.021); without 2022 it is -1.09%; no such pattern after CPI days. Who absorbs it is not tested,suggestive
+A Fed cut stops crashes (0 of 14 cut months had a big fall),0 of 14,at the usual 12% rate this happens by luck 17% of the time,not established
+The crash score ranks risky months (AUC 0.70),0.7,2010-17: 0.69 (16 falls); 2018-26: 0.65 (8 falls),"holds, small sample"
+"One break, at the end of 2021",BIC picks it in the main model,"BIC picks a break in 1 of 4 models; the sup-F test, which searches over all dates, finds one in 4 of 4, all between 2021-11 and 2022-01",holds; BIC is stricter
+The real yield explains gold out-of-sample (H1),0.07,90% range -0.15 to 0.22; direction right in 76% of months,"direction yes, size not reliably"
+India-specific factors explain India's price gap (H4),0.64,without the 5 months in which duty changed: 0.11,holds for duty; little else
+Crash score of 2 or more before big falls,18 of 24 big falls,41% of other months had it too,"raises the odds, many false alarms"

@@ -1,0 +1,6 @@
+signal,confirmation_diff,p_holm,months_on,same_sign_all_3_periods,CONFIRMED
+T1 trend: above 10-month average,-0.246,0.0624,85,False,False
+T2 momentum: up over 12 months,-0.305,0.0,95,False,False
+T3 near support: <3% above 6-month low,0.309,0.0,3,True,False
+T4 near resistance: within 1% of 12-month high,-0.292,1.0,23,False,False
+T5 breakout: above previous 12-month high,-0.292,1.0,23,False,False

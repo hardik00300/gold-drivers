@@ -1,0 +1,8 @@
+model,horizon_m,train_months,test_months,train_start,test_end,base_rate_train,up_rate_test,train_auc,test_brier_model,test_brier_base,test_BSS,BSS_90ci_low,BSS_90ci_high,test_auc,nonoverlap_BSS,nonoverlap_auc,nonoverlap_n,BSS_vs_test_base_rate (exploratory)
+Full S1-S7 (pre-registered),3,107,78,2010-11,2026-08,0.495,0.628,0.675,0.2616,0.2512,-0.041,-0.153,0.138,0.553,-0.004,0.639,26,-0.12
+Full S1-S7 (pre-registered),6,104,75,2010-11,2026-05,0.519,0.707,0.746,0.2787,0.2424,-0.15,-0.315,0.136,0.526,-0.134,0.514,25,-0.345
+S1 drawdown only (exploratory),3,107,78,2010-11,2026-08,0.495,0.628,0.639,0.257,0.2512,-0.023,-0.088,0.096,0.52,-0.014,0.507,26,-0.101
+S2-S3 rates & dollar only (exploratory),3,107,78,2010-11,2026-08,0.495,0.628,0.525,0.249,0.2512,0.009,-0.004,0.027,0.587,0.004,0.497,26,-0.066
+S1 + rates & dollar (exploratory),3,107,78,2010-11,2026-08,0.495,0.628,0.644,0.2595,0.2512,-0.033,-0.095,0.091,0.499,-0.012,0.517,26,-0.111
+S1 + central bank mode (exploratory),3,107,78,2010-11,2026-08,0.495,0.628,0.66,0.2662,0.2512,-0.06,-0.146,0.092,0.538,-0.055,0.58,26,-0.14
+Buyers only S4-S7 (exploratory),3,107,78,2010-11,2026-08,0.495,0.628,0.627,0.2541,0.2512,-0.011,-0.129,0.159,0.574,-0.017,0.611,26,-0.088

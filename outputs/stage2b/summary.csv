@@ -1,0 +1,9 @@
+,0
+R2_rates_only_Full 2011-26,28.5
+R2_rates_only_Regime 1: 2011-21,56.1
+R2_rates_only_Regime 2: 2022-26,28.9
+oos_Rates only,-0.072
+oos_Rates + buyers,0.609
+"etf_west+asia+other vs WGC quarterly ETF, corr",1.0
+"regional ETF total vs WGC quarterly ETF table, corr",1.0
+"recycling vs gold return, corr (same quarter)",0.502

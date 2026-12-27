@@ -1,0 +1,23 @@
+model,variable,before,after,change_p
+avg_model0,"Constant (monthly drift, %)",0.09,2.009,0.0009
+avg_model0,Real yield,-0.138,-0.089,0.0612
+avg_model0,R² within regime,0.364,0.199,
+avg_model0,Months,144.0,58.0,
+avg_modelA,"Constant (monthly drift, %)",0.36,1.958,0.001
+avg_modelA,Real yield,-0.113,-0.057,0.0421
+avg_modelA,Dollar,-0.849,-1.554,0.1186
+avg_modelA,S&P 500,-0.143,-0.232,0.4839
+avg_modelA,Japan 10y,-0.059,0.037,0.0118
+avg_modelA,R² within regime,0.439,0.369,
+avg_modelA,Months,144.0,58.0,
+end_model0,"Constant (monthly drift, %)",0.072,1.702,0.0168
+end_model0,Real yield,-0.144,-0.07,0.0081
+end_model0,R² within regime,0.274,0.142,
+end_model0,Months,144.0,58.0,
+end_modelA,"Constant (monthly drift, %)",0.313,1.487,0.0704
+end_modelA,Real yield,-0.134,-0.026,0.0001
+end_modelA,Dollar,-0.995,-1.819,0.1004
+end_modelA,VIX,0.036,0.076,0.088
+end_modelA,Momentum (3m),-0.099,0.021,0.0427
+end_modelA,R² within regime,0.41,0.355,
+end_modelA,Months,142.0,58.0,

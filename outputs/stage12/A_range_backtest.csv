@@ -1,0 +1,5 @@
+version,avg_loss,gain_vs_R0_pct,gain_ci90_low_pct,gain_ci90_high_pct,passes,inside_80pct_band,inside_90pct_band,below_90_band,above_90_band,avg_width_80
+R0,1.048,0.0,0.0,0.0,False,0.788,0.888,0.067,0.045,11.885
+R1,1.049,-0.081,-1.27,0.716,False,0.821,0.927,0.039,0.034,12.143
+R2,1.02,2.694,-0.3,5.183,False,0.827,0.905,0.056,0.039,12.051
+R3,1.021,2.563,-0.571,5.097,False,0.832,0.911,0.05,0.039,12.03
