@@ -150,7 +150,8 @@ try:
                                    ("GLD", "yahoo_gld", "month-end design: SPDR Gold Shares close (tracks LBMA price, 0.40%/yr fee)", START),
                                    # Stage 6 (Amendment 5): long history for the support/resistance test, separate files
                                    ("GC=F", "yahoo_gold_futures_long", "Stage 6: COMEX gold front-month close from 2000", "2000-01-01"),
-                                   ("GLD", "yahoo_gld_long", "Stage 6: GLD close from launch (Nov 2004)", "2000-01-01")]:
+                                   ("GLD", "yahoo_gld_long", "Stage 6: GLD close from launch (Nov 2004)", "2000-01-01"),
+                                   ("ACWI", "yahoo_acwi_long", "write-up chart: iShares MSCI ACWI ETF close (from Mar 2008)", "2008-01-01")]:
         try:
             df = yf.download(tic, start=start, progress=False, auto_adjust=False)
             if df is None or df.empty:

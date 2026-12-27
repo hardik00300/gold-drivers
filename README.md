@@ -2,7 +2,7 @@
 
 **If gold still followed the rules it followed from 2010 to 2021, I estimate it would be around $1,200 an ounce. In October 2026 it averaged $4,105.** This project looks at what changed, what explains gold now, and what still cannot be predicted.
 
-![Gold against what real yields and the dollar implied](charts/gold_old_rules.png)
+<img src="charts/gold_old_rules.png" width="720" alt="Gold price against what US real yields and the dollar implied, 2010 to 2026">
 
 ## Short answer
 
@@ -23,7 +23,7 @@ The $1,200 estimate runs the 2010 to 2021 relationship forward from the actual p
 
 ## 3. The buyers
 
-![Share of gold's moves explained with and without buyers](charts/who_is_buying.png)
+<img src="charts/who_is_buying.png" width="720" alt="Share of gold's quarterly moves explained, with and without buyers">
 
 Central banks doubled their buying, from about 127 tonnes a quarter (2011 to 2021) to 250 (2022 onwards). Together with ETFs, bar and coin buyers and jewellery demand, this lines up closely with gold's moves.
 
@@ -39,7 +39,7 @@ Gold in India costs the world price, times the rupee, plus import duty. Each poi
 
 ## 6. What did and did not hold up
 
-I wrote down the hypotheses and how I would judge them before running each test ([docs/preregistration.md](docs/preregistration.md)). At the end I tried to break my own results with harder tests ([outputs/stage13/checks.csv](outputs/stage13/checks.csv)).
+I wrote down the hypotheses and how I would judge them before running each test ([docs/preregistration.md](docs/preregistration.md)). The plan and everything else were uploaded together on 27 December 2026, so the earlier dates in it are my own record. At the end I tried to break my own results with harder tests ([outputs/stage13/checks.csv](outputs/stage13/checks.csv)).
 
 | | Hypothesis | Result |
 |---|---|---|
@@ -66,6 +66,16 @@ On 7 December 2026, using data to the end of November, I saved a 90% range for g
 - Many questions were tested, so one or two weak passes could be luck.
 - The reasons given for unusual months are my own reading of the news.
 
+## Where to find things
+
+| Folder | What is in it |
+|---|---|
+| [outputs/claims_table.csv](outputs/claims_table.csv) | Every key number, read straight from the results |
+| [docs](docs) | The plan written before each test, and the list of variables |
+| [src](src) | The code, numbered in the order it was built |
+| [outputs](outputs) | Results for each step: `stage2a` the break, `stage2b` the buyers, `stage6a` what-if odds, `stage8` Fed days, `stage11` India, `stage12` forecasting, `stage13` the final checks |
+| [side_paths](side_paths) | Ideas that were tested and dropped |
+
 ## Run it yourself
 
 ```
@@ -74,7 +84,7 @@ python get_data.py
 python src/build_dataset.py
 ```
 
-Some files need a manual download first: see [data/README.md](data/README.md). Then run the scripts in `src` in this order: stage0, 1, 1b (`avg`, `end`), 1c (`avg`, `end`), 2a (needs R with `strucchange` and `sandwich`), 2b, 2c, 2_checks, 6a, 7, 8, 9, 10 (`part1`), 11, 12_backtest, 13, claims_table, post_chart, post_chart_buyers. Stages 3 to 5 of the first plan were merged into stages 2 and 11, which is why the numbers jump. Only summary results are published here, not the data behind them.
+Some files need a manual download first: see [data/README.md](data/README.md). Then run the scripts in `src` in this order: stage0, 1, 1b (`avg`, `end`), 1c (`avg`, `end`), 2a (needs R with `strucchange` and `sandwich`), 2b, 2c, 2_checks, 6a, 7, 8, 9, 10 (`part1`), 11, 12_backtest, 13, claims_table, post_chart. Stages 3 to 5 of the first plan were merged into stages 2 and 11, which is why the numbers jump. Only summary results are published here, not the data behind them.
 
 ## Sources and credits
 

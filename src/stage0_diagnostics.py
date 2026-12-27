@@ -19,7 +19,8 @@ from statsmodels.stats.outliers_influence import variance_inflation_factor
 from statsmodels.tools.tools import add_constant
 
 warnings.filterwarnings("ignore")
-OUT = "outputs/stage0"
+import os
+OUT = "outputs/stage0"; os.makedirs(OUT, exist_ok=True)
 d = pd.read_csv("data/processed/gold_monthly.csv", index_col=0)
 d.index = pd.PeriodIndex(d.index, freq="M")
 LABELS = {"gold_ret": "Gold return", "C1_real10": "C1 Real yield", "C2_bei10": "C2 Breakeven", "C3_usd": "C3 Dollar",

@@ -3,7 +3,8 @@ Exploratory (not pre-registered): central bank dip-buying and direction odds by 
 Run from project root: python side_paths/src/explore_dips.py
 """
 import numpy as np, pandas as pd
-OUT = "side_paths/outputs/dips"
+import os
+OUT = "side_paths/outputs/dips"; os.makedirs(OUT, exist_ok=True)
 # ---------- gold monthly average (World Bank), 1975 onwards (free market era)
 g = pd.read_csv("data/raw/wb_gold_monthly.csv"); g = pd.Series(g.Price.values, index=pd.PeriodIndex(g.Date, freq="M")).loc["1975-01":"2026-10"]
 dd12 = 100 * (g / g.rolling(12).max() - 1)          # % below the highest monthly average of the last 12 months

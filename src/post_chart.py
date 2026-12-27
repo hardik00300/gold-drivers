@@ -1,23 +1,58 @@
-"""Main chart: gold vs what its old rules implied. Run from project root: python src/post_chart.py
-Old rules = monthly gold return on real yield and dollar changes, fitted on 2010-2021 only. Public data: World Bank, FRED."""
-import os, numpy as np, pandas as pd, statsmodels.api as sm, matplotlib
-matplotlib.use("Agg"); import matplotlib.pyplot as plt
-os.makedirs("outputs/post", exist_ok=True)
-d = pd.read_csv("data/processed/gold_monthly.csv", index_col=0); d.index = pd.PeriodIndex(d.index, freq="M"); xs = ["C1_real10", "C3_usd"]
-m = sm.OLS(d.loc[:"2021-12", "gold_ret"], sm.add_constant(d.loc[:"2021-12", xs])).fit()
-fit = m.params["const"] + d[xs] @ m.params[xs]; p0 = d.lvl_gold.iloc[0] / np.exp(d.gold_ret.iloc[0] / 100)
-imp = p0 * np.exp(fit.cumsum() / 100)
-s = pd.Period("2021-12", "M"); imp2 = d.lvl_gold[s] * np.exp(fit[s + 1:].cumsum() / 100)          # restarted from the actual Dec 2021 price
-x = d.index.to_timestamp(); INK, MUT, GOLD, BLUE = "#1c1b18", "#66625a", "#b8860b", "#2a78d6"
-fig, ax = plt.subplots(figsize=(8, 8), dpi=200); fig.subplots_adjust(left=.1, right=.95, top=.80, bottom=.13)
-ax.plot(x, d.lvl_gold, color=GOLD, lw=2.6); k = d.index <= s
-ax.plot(x[k], imp[k], color=BLUE, lw=2); ax.plot([s.to_timestamp(), *imp2.index.to_timestamp()], [d.lvl_gold[s], *imp2], color=BLUE, lw=2)
-ax.axvline(s.to_timestamp(), color=MUT, lw=1, ls=(0, (4, 3))); ax.text(pd.Timestamp("2021-09-01"), 4700, "The rules change,\nend of 2021", ha="right", va="top", fontsize=11, color=MUT)
-ax.text(pd.Timestamp("2025-03-01"), 3550, "Actual gold", ha="right", fontsize=12.5, color=INK, fontweight="bold"); ax.text(pd.Timestamp("2022-11-01"), 1000, "What yields and the\ndollar implied", va="top", fontsize=12.5, color=INK, fontweight="bold")
-for v, c in ((d.lvl_gold.iloc[-1], GOLD), (imp2.iloc[-1], BLUE)): ax.scatter(x[-1], v, s=45, color=c, zorder=5); ax.annotate(f"${v:,.0f}", (x[-1], v), xytext=(8, 0), textcoords="offset points", ha="left", va="center", fontsize=12, fontweight="bold", color=INK)
-ax.set_ylim(0, 5400); ax.set_xlim(pd.Timestamp("2009-07-01"), pd.Timestamp("2028-04-01")); ax.set_xticks([pd.Timestamp(f"{y}-01-01") for y in range(2010, 2027, 2)], range(2010, 2027, 2)); ax.yaxis.set_major_formatter(lambda v, _: f"${v:,.0f}"); ax.grid(axis="y", color="#e6e3db", lw=.8); ax.set_axisbelow(True); ax.tick_params(length=0, labelsize=11, colors=MUT)
-for sp in ax.spines.values(): sp.set_visible(False)
-fig.text(.04, .935, "Gold stopped following its old rules", fontsize=20, fontweight="bold", color=INK); fig.text(.04, .855, "Gold price per ounce, against what US real yields and the dollar\nwould have implied, 2010 to October 2026", fontsize=12.5, color=MUT, linespacing=1.4)
-fig.text(.04, .03, "Old rules: monthly link between gold, the 10-year US real yield and the dollar, measured on 2010 to 2021 and restarted\nfrom the actual price in December 2021. Monthly average prices. Data: World Bank, Federal Reserve (FRED). Not advice.", fontsize=8.6, color=MUT, linespacing=1.4)
-fig.savefig("outputs/post/gold_old_rules.png", facecolor="white")
-print("Dec21", d.lvl_gold[s].round(0), "actual end", d.lvl_gold.iloc[-1].round(0), d.index[-1], "implied end", imp2.iloc[-1].round(0), "R2", round(m.rsquared, 2), "months", len(d[:s]), "peak", d.lvl_gold.max().round(0), d.lvl_gold.idxmax(), m.params.round(3).to_dict())
+"""Charts for the write-up, in the same style as the study's other charts.
+Run from the project root after stage2b: python src/post_chart.py   (writes charts/)"""
+import os
+import numpy as np
+import pandas as pd
+import statsmodels.api as sm
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+OUT = "charts"; os.makedirs(OUT, exist_ok=True)
+plt.rcParams.update({"font.size": 11, "axes.spines.top": False, "axes.spines.right": False,
+                     "axes.titleweight": "bold", "axes.titlesize": 13, "axes.titlelocation": "left"})
+BLUE, GOLD, NOTE = "#2a78d6", "#c9a227", "#5f5e5a"
+
+
+def save(fig, name, note):
+    fig.tight_layout(rect=(0, .07, 1, 1)); fig.text(.012, .018, note, fontsize=8.5, color=NOTE, linespacing=1.4)
+    fig.savefig(f"{OUT}/{name}.png", dpi=200, facecolor="white")
+
+
+def end_label(ax, s, x, text, c):
+    ax.annotate(text, (x, s), xytext=(6, 0), textcoords="offset points", va="center", fontweight="bold", color=c)
+
+
+# 1. volatility of gold and global stocks (ACWI, the ETF that tracks the MSCI ACWI index)
+ret = lambda f: np.log(pd.read_csv(f"data/raw/{f}.csv", parse_dates=["date"]).set_index("date").close.dropna()).diff()
+vol = lambda s: s.rolling(250).std() * 252 ** .5 * 100
+g, sp = vol(ret("yahoo_gold_futures_long")).loc["2007":].dropna(), vol(ret("yahoo_acwi_long")).dropna()
+fig, ax = plt.subplots(figsize=(10, 5.6)); ax.plot(g, color=GOLD, lw=2, label="Gold"); ax.plot(sp, color=BLUE, lw=1.6, label="Global stocks (MSCI ACWI ETF)")
+ax.set_ylim(0, 55); ax.set_ylabel("annualised volatility, %"); ax.set_title("Volatility of daily price changes, past 250 trading days"); ax.legend(frameon=False, loc="upper right")
+for s, c in ((g, GOLD), (sp, BLUE)): end_label(ax, s.iloc[-1], s.index[-1], f"{s.iloc[-1]:.0f}%", c)
+save(fig, "safe_haven", "Gold: COMEX front-month futures. Global stocks: iShares MSCI ACWI ETF, price only, shown from 2009. To 24 Dec 2026. Data: Yahoo Finance.")
+print("volatility", round(g.iloc[-1], 1), round(sp.iloc[-1], 1))
+
+# 2. gold vs the price implied by its 2010-21 relationship
+d = pd.read_csv("data/processed/gold_monthly.csv", index_col=0); d.index = pd.PeriodIndex(d.index, freq="M"); xs = ["C1_real10", "C3_usd"]; s = pd.Period("2021-12", "M")
+m = sm.OLS(d.loc[:s, "gold_ret"], sm.add_constant(d.loc[:s, xs])).fit(); fit = m.params["const"] + d[xs] @ m.params[xs]
+imp = d.lvl_gold.iloc[0] / np.exp(d.gold_ret.iloc[0] / 100) * np.exp(fit.cumsum() / 100)
+imp[s:] = d.lvl_gold[s] * np.exp((fit[s:].cumsum() - fit[s]) / 100); x = d.index.to_timestamp()
+fig, ax = plt.subplots(figsize=(10, 5.6)); ax.plot(x, d.lvl_gold, color=GOLD, lw=2.2, label="Gold, actual"); ax.plot(x, imp, color=BLUE, lw=1.9, label="Implied by real yields and the dollar (2010–21 coefficients)")
+ax.axvline(s.to_timestamp(), color="black", ls="--", lw=1.1); ax.text(pd.Timestamp("2021-10-01"), 3300, "break: Dec 2021", ha="right")
+ax.set_ylim(0, 5400); ax.yaxis.set_major_formatter(lambda v, _: f"{v:,.0f}"); ax.set_ylabel("$ per ounce"); ax.set_title("Gold vs the price its 2010–21 relationship implies"); ax.legend(frameon=False, loc="upper left")
+for z, c in ((d.lvl_gold, GOLD), (imp, BLUE)): end_label(ax, z.iloc[-1], x[-1], f"${z.iloc[-1]:,.0f}", c)
+save(fig, "gold_old_rules", "Monthly averages to Oct 2026. The implied path restarts from the actual price in Dec 2021. An estimate. Data: World Bank, FRED.")
+print("implied", round(imp.iloc[-1]))
+
+# 3. quarterly moves: model with and without buyers
+A = ["real_yield", "dollar"]; B = A + ["etf_west", "etf_asia", "bar_coin", "cb", "jewellery"]
+q = pd.read_csv("outputs/stage2b/quarterly_data.csv", index_col=0).loc["2022Q1":].dropna(subset=["gold_ret"] + B); n = np.arange(len(q))
+f = {k: sm.OLS(q.gold_ret, sm.add_constant(q[c])).fit() for k, c in (("Rates and the dollar", A), ("Rates, the dollar and buyers", B))}
+fig, ax = plt.subplots(figsize=(10, 5.6)); ax.axhline(0, color="#bbbbbb", lw=.9); ax.bar(n, q.gold_ret, color="#d6d3ca", width=.72, label="Gold, actual")
+for (k, o), c in zip(f.items(), (BLUE, GOLD)): ax.plot(n, o.fittedvalues, color=c, lw=2.2, marker="o", ms=5, label=f"{k} (R² = {o.rsquared:.2f})")
+ax.set_xticks(n[::2], [str(i).replace("Q", " Q") for i in q.index[::2]], fontsize=9.5); ax.set_ylabel("% change in the quarter")
+ax.set_title("Gold's quarterly moves: model with and without buyers, 2022–26"); ax.legend(frameon=False, loc="upper left")
+save(fig, "who_is_buying", f"Same-quarter fit, {len(q)} quarters; adjusted R² with buyers = {f['Rates, the dollar and buyers'].rsquared_adj:.2f}. Not a forecast and not proof of cause.\n"
+     "Buyers: central banks, Western and Asian ETFs, bar and coin, jewellery. Data: World Gold Council, Metals Focus, FRED.")
+print({k: round(o.rsquared, 3) for k, o in f.items()})

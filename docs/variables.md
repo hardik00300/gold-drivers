@@ -4,7 +4,7 @@ Project: What drives monthly gold returns, 2010 to present
 Status: Stage 0 (pre-registration). Written before any model results were seen.
 Last updated: 24 Nov 2026 (kept as written; later variables are in preregistration.md, sections 12-24)
 
-Note on stage numbers: this file uses the first plan (Stage 3 regimes, Stage 4 India, Stage 5 robustness). In the final study these became Stage 2, Stage 11 and the month-end checks inside each stage. See docs/study_map.md.
+Note on stage numbers: this file uses the first plan (Stage 3 regimes, Stage 4 India, Stage 5 robustness). In the final study these became Stage 2, Stage 11 and the month-end checks inside each stage. See the main README.
 
 ## 1. How variables were chosen
 
